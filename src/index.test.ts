@@ -286,6 +286,9 @@ describe("MethodTypings", () => {
 
       expect(methodTypings.getParamsTypings("python"))
         .toEqual("");
+
+      expect(methodTypings.getParamsTypings("kotlin"))
+        .toEqual("jibberNiptip: Niptip");
     });
 
     it("returns a ParamTyping for a methodObject", () => {
@@ -308,6 +311,9 @@ describe("MethodTypings", () => {
 
       expect(methodTypings.getParamsTyping("python", methodObject, " "))
         .toEqual("");
+
+      expect(methodTypings.getParamsTyping("kotlin", methodObject, " "))
+        .toEqual("jibberNiptip: Niptip");
     });
   });
 
@@ -333,6 +339,9 @@ describe("MethodTypings", () => {
 
       expect(methodTypings.getMethodTypings("python"))
         .toEqual("");
+
+      expect(methodTypings.getMethodTypings("kotlin"))
+        .toEqual("suspend fun Jibber(jibberNiptip: Niptip): Ripslip");
     });
 
     it("works when there are no params", () => {
@@ -355,6 +364,9 @@ describe("MethodTypings", () => {
 
       expect(methodTypings.getMethodTypings("python"))
         .toEqual("");
+
+      expect(methodTypings.getMethodTypings("kotlin"))
+        .toBe("suspend fun Jibber(): Ripslip");
     });
   });
 

@@ -2,6 +2,7 @@ import typescript from "./typescript";
 import rust from "./rust";
 import go from "./go";
 import python from "./python";
+import kotlin from "./kotlin";
 import { Generator } from "./generator-interface";
 import { OpenrpcDocument as OpenRPC, MethodObject, ContentDescriptorObject } from "@open-rpc/meta-schema";
 import { getSchemasForOpenRPCDocument, deepClone } from "./utils";
@@ -14,17 +15,19 @@ interface Generators {
   rust: Generator;
   go: Generator;
   python: Generator;
+  kotlin: Generator;
   [key: string]: Generator;
 }
 
 const generators: Generators = {
   go,
+  kotlin,
   python,
   rust,
   typescript,
 };
 
-export type OpenRPCTypingsSupportedLanguages = "rust" | "rs" | "typescript" | "ts" | "go" | "golang" | "py" | "python";
+export type OpenRPCTypingsSupportedLanguages = "rust" | "rs" | "typescript" | "ts" | "go" | "golang" | "py" | "python" | "kotlin" | "kt";
 
 interface OpenRPCTypings {
   schemas: string;
@@ -71,6 +74,12 @@ export default class MethodTypings {
    *
    */
   public getSchemaTypings(language: OpenRPCTypingsSupportedLanguages): string {
+    // Handle Kotlin separately since @json-schema-tools/transpiler doesn't support it
+    if (language === "kotlin" || language === "kt") {
+      // For now, return empty string for Kotlin schema typings
+      // In the future, we could implement custom Kotlin schema generation
+      return "";
+    }
     return this.transpiler.to(language);
   }
 
